@@ -10,9 +10,9 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/strip-next-js.mjs",
     "typecheck": "tsc --noEmit",
-    "check": "tsc --noEmit && next build && node scripts/check-out.mjs"
+    "check": "tsc --noEmit && next build && node scripts/strip-next-js.mjs && node scripts/check-out.mjs"
   },
   "dependencies": {
     "gray-matter": "4.0.3",

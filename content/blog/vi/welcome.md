@@ -38,7 +38,7 @@ Bản trên App Store hiện nay (phiên bản 1.0.2) có hai ngôn ngữ:
 
 Tiếng Trung phổ thông đang được chuẩn bị và sẽ có sau.
 
-Các bài học đều miễn phí. Hungi Plus là gói đăng ký không bắt buộc: gọi gia sư nhiều hơn, thêm câu hỏi cho trợ lý mỗi ngày, đánh giá trình độ mỗi tuần và không quảng cáo.
+Mọi khoá học đều miễn phí. Hungi Plus là gói đăng ký không bắt buộc: gọi gia sư nhiều hơn, thêm câu hỏi cho trợ lý mỗi ngày, đánh giá trình độ mỗi tuần, mọi gói chủ đề có nhãn Plus và không quảng cáo.
 
 Nếu dùng iPhone, bạn tải Hungi AI trên [App Store](https://apps.apple.com/app/id6838819091). Bản Android đang được thử nghiệm kín trên Google Play và chưa mở cho mọi người.
 

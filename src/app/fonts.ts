@@ -1,12 +1,9 @@
-import { Be_Vietnam_Pro } from "next/font/google";
-
 /**
- * Be Vietnam Pro: drawn for Vietnamese, so its stacked diacritics (ệ, ồ, ữ) sit right at every size. Downloaded at
- * build time and served from this site. Japanese and Chinese glyphs come from the system fonts in --font-cjk.
+ * The pairing taste-skill dealt for a software page (start.mjs deal: instrument, gabarito, onest). The first two
+ * have no Vietnamese subset on Google Fonts, so the page takes the third: Onest with JetBrains Mono, both with a
+ * Vietnamese subset. Loaded from Google Fonts with display=swap, the link start.mjs prints (next/font's data for
+ * Onest lists no Vietnamese subset, so it cannot serve it). Japanese and Chinese glyphs come from the system
+ * stacks in brand.css (:lang(ja), :lang(zh-Hant)).
  */
-export const beVietnam = Be_Vietnam_Pro({
-  subsets: ["latin", "latin-ext", "vietnamese"],
-  weight: ["400", "600", "800"],
-  display: "swap",
-  variable: "--font-be",
-});
+export const FONT_CSS =
+  "https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap";

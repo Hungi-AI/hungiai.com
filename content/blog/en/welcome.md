@@ -38,7 +38,7 @@ The current version on the App Store (1.0.2) offers two languages:
 
 Mandarin Chinese is in preparation and will come later.
 
-All lessons are free. Hungi Plus is an optional subscription that gives you more calls with Hungi, more questions for the assistant each day, a weekly level check and no ads.
+Every course is free. Hungi Plus is an optional subscription that gives you more calls with Hungi, more questions for the assistant each day, a weekly level check, every topic pack marked Plus and no ads.
 
 On iPhone, you can download Hungi AI from the [App Store](https://apps.apple.com/app/id6838819091). The Android version is in closed testing on Google Play and is not open to the public yet.
 

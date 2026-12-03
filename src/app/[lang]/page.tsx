@@ -1,183 +1,255 @@
 import type { Metadata } from "next";
-import { Footer, Header, Scene, SKILL_COLOURS, SkillBand, StoreButtons } from "@/components/Chrome";
-import { Inline } from "@/components/Inline";
-import type { Feature, Locale } from "@/i18n/types";
-import { alternates, dict, isLocale, path } from "@/lib/i18n";
+import { Download, Footer, Header, Phone, Scene, SKILL_COLOURS } from "@/components/Chrome";
+import type { Locale } from "@/i18n/types";
+import { alternates, dict, legalLinks } from "@/lib/i18n";
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+/*
+  type: software (page-type software, site-kind software)
+  deal: hero collage (a phone in place of the desktop window: Hungi is an iPhone app), palette: the client's own
+        blue through start.mjs brand (bg #ffffff, surface #eef4ff, ink #14213d, accent #2f62e6; the dealt teal
+        clashes with the app's blue icon and screens), type onest (instrument and gabarito have no Vietnamese
+        subset), radius round (consumer app), nav nav-centre, footer footer-dark, close close-word, rhythm
+        dark-band, buttons arrow, mark: the app icon (the client's logo), ground sky (the app's own sky blue),
+        effect none.
+  moments: line-carries-colour on #courses (the dark band). liquid-type was dealt too and left out: it needs a
+        headline of 2 to 6 words, and the h1s are longer in every language.
+  order: hero, lesson, courses, call, plus, faq, review (the last section before the close carries pictures).
+  screens (1440x900): hero 1, lesson 1, courses 1, call 1, plus 1, faq 1, review 1, footer.closing 1.
+  plus: Plus topic packs open only their first lesson to free learners (app/src/screens/Packs.tsx), so the copy
+        never says every lesson is free.
+*/
+
+type Props = { params: Promise<{ lang: Locale }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
-  if (!isLocale(lang)) return {};
+  return { alternates: { canonical: `/${lang}/`, languages: alternates("/") } };
+}
+
+const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
+
+export default async function Home({ params }: Props) {
+  const { lang } = await params;
   const t = dict(lang);
-  return {
-    title: { absolute: t.meta.title },
-    description: t.meta.description,
-    alternates: { canonical: path(lang), languages: alternates("/") },
-    openGraph: { title: t.meta.title, description: t.meta.description, url: path(lang) },
-  };
-}
-
-/** One part of the page: words on one side, its drawn scene on the other; `flip` puts the scene first. */
-function Part({ id, f, scene, flip, colour }: { id: string; f: Feature; scene: string; flip?: boolean; colour: string }) {
-  return (
-    <section className={`part${flip ? " part--flip" : ""}`} id={id} aria-labelledby={`${id}-h`} style={{ "--part": colour } as React.CSSProperties}>
-      <div className="wrap part__grid">
-        <div className="part__words">
-          <h2 id={`${id}-h`}>{f.title}</h2>
-          <p className="lead">{f.body}</p>
-          <ul className="ticks">
-            {f.points.map((p, i) => (
-              <li key={i}>
-                <Inline text={p} />
-              </li>
-            ))}
-          </ul>
-        </div>
-        <figure className="part__art">
-          <Scene name={scene} alt={f.alt} />
-        </figure>
-      </div>
-    </section>
-  );
-}
-
-export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
-  const { lang } = await params;
-  const locale = lang as Locale;
-  const t = dict(locale);
 
   return (
     <>
-      <Header locale={locale} rest="/" />
-      <main id="main">
-        <section className="hero" aria-labelledby="hero-h">
-          <div className="wrap hero__grid">
-            <div className="hero__words">
-              <p className="hero__name">Hungi AI</p>
-              <h1 id="hero-h">{t.hero.title}</h1>
-              <p className="hero__method">{t.hero.method}</p>
-              <p className="lead">{t.hero.lead}</p>
-              <StoreButtons locale={locale} />
-            </div>
-            <figure className="hero__art">
-              <Scene name="hero" alt={t.hero.alt} eager sizes="(min-width: 960px) 55vw, 100vw" />
-              <SkillBand className="hero__band" />
-            </figure>
-          </div>
-        </section>
-
-        <section className="langs-now" id="languages" aria-labelledby="languages-h">
-          <div className="wrap langs-now__grid">
-            <div>
-              <h2 id="languages-h">{t.languages.title}</h2>
-              <p className="lead">{t.languages.body}</p>
-              <ul className="courses">
-                {t.languages.items.map((c, i) => (
-                  <li key={c.name} className={c.available ? "" : "course--soon"} style={{ "--dot": SKILL_COLOURS[i] } as React.CSSProperties}>
-                    <span className="course__name">{c.name}</span>
-                    <span className="course__level">{c.level}</span>
-                    <span className="course__status">{c.status}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="note">{t.languages.ui}</p>
-            </div>
-            <figure className="part__art">
-              <Scene name="languages" alt={t.languages.alt} />
-            </figure>
-          </div>
-        </section>
-
-        <section className="skills" id="lesson" aria-labelledby="skills-h">
+      <Header locale={lang} rest="/" />
+      <main id="top">
+        {/* HERO: collage. The words on span-5; the lit frame on span-6 start-7 holds the phone (Home) cut by the
+            frame's foot, and one small card over its lower left: a sentence said and scored (the app's own words). */}
+        <section className="hero hero--collage" data-enter aria-labelledby="hero-h">
           <div className="wrap">
-            <div className="skills__head">
-              <h2 id="skills-h">{t.skills.title}</h2>
-              <p className="lead">{t.skills.body}</p>
+            <div className="hero-text grid hero__grid">
+              <div className="hero__text span-5">
+                <h1 id="hero-h">{t.hero.title}</h1>
+                <p className="hero__lead">{t.hero.lead}</p>
+                <div className="btn-row">
+                  <Download locale={lang} />
+                  <a className="btn btn--secondary" href="#lesson">
+                    {t.hero.secondary}
+                  </a>
+                </div>
+                <p className="hero__proof">{t.hero.proof}</p>
+              </div>
+              <div className="hero__art span-6 start-7" role="img" aria-label={t.hero.alt}>
+                <div className="ly-piece ly-piece--main phone-piece" aria-hidden="true">
+                  <Phone name="home" />
+                </div>
+                <div className="ly-piece ly-piece--note say-card" aria-hidden="true" data-ly-steps="500">
+                  <div className="say-card__head">
+                    <span className="say-card__step">
+                      <i style={{ background: SKILL_COLOURS[0] }} />
+                      {t.hero.card.step}
+                    </span>
+                    <span className="say-card__ring" data-step data-step-at="3" title={fill(t.hero.card.score, { pct: 86 })}>
+                      86<small>/100</small>
+                    </span>
+                  </div>
+                  <p className="say-card__sentence" lang="en" data-step>
+                    <span className="w-ok">Nice</span> <span className="w-ok">to</span> <span className="w-fix">meet</span> <span className="w-ok">you.</span>
+                  </p>
+                  <p className="say-card__heard" data-step>
+                    {fill(t.hero.card.heard, { heard: "Nice to meat you" })}
+                  </p>
+                  <p className="say-card__fix" data-step>
+                    <span className="chip">{t.hero.card.fix}</span>
+                    <span lang="en">meet</span>
+                  </p>
+                </div>
+              </div>
             </div>
-            <ol className="steps">
-              {t.skills.items.map((s, i) => (
-                <li key={s.name} style={{ "--step": SKILL_COLOURS[i] } as React.CSSProperties}>
-                  <span className="steps__n" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <h3>{s.name}</h3>
-                  <p>{s.body}</p>
-                </li>
-              ))}
-            </ol>
-            <figure className="skills__art">
-              <Scene name="four-skills" alt={t.skills.alt} sizes="(min-width: 960px) 960px, 100vw" />
-            </figure>
-            <p className="skills__end">{t.skills.end}</p>
           </div>
         </section>
 
-        <Part id="japanese" f={t.japanese} scene="japanese" colour="var(--hear)" />
-        <Part id="call" f={t.call} scene="call" flip colour="var(--say)" />
-        <Part id="lookup" f={t.lookup} scene="lookup" colour="var(--read)" />
-        <Part id="play" f={t.play} scene="play" flip colour="var(--write)" />
-
-        <section className="part path" id="path" aria-labelledby="path-h">
-          <div className="wrap part__grid">
-            <div className="part__words">
-              <h2 id="path-h">{t.path.title}</h2>
-              <p className="lead">{t.path.body}</p>
-              <ol className="stages" aria-label={t.path.title}>
-                {t.path.stages.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ol>
-              <ul className="ticks">
-                {t.path.points.map((p, i) => (
-                  <li key={i}>
-                    <Inline text={p} />
-                  </li>
-                ))}
-              </ul>
-              <h3 className="packs__h">{t.path.packsTitle}</h3>
-              <ul className="packs">
-                {t.path.packs.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            </div>
-            <figure className="part__art">
-              <Scene name="roadmap" alt={t.path.alt} />
-            </figure>
-          </div>
-        </section>
-
-        <section className="plus" id="plus" aria-labelledby="plus-h">
+        {/* LESSON: split-text-left. The four steps in order on span-5; the lit frame holds two real screens. */}
+        <section className="section" id="lesson" aria-labelledby="lesson-h">
           <div className="wrap">
-            <h2 id="plus-h">{t.plus.title}</h2>
-            <p className="lead">{t.plus.body}</p>
-            <div className="plans">
-              {t.plus.plans.map((p, i) => (
-                <div key={p.name} className={`plan${i === 1 ? " plan--plus" : ""}`}>
-                  <h3>{p.name}</h3>
-                  <ul className="ticks">
-                    {p.lines.map((l) => (
+            <div className="grid fill">
+              <div className="span-5 split-col">
+                <h2 id="lesson-h">
+                  {t.lesson.title} <span className="muted">{t.lesson.titleMore}</span>
+                </h2>
+                <ol className="steps-list">
+                  {t.lesson.steps.map((s, i) => (
+                    <li key={s.name}>
+                      <span className="steps-list__dot" style={{ background: SKILL_COLOURS[i] }} aria-hidden="true" />
+                      <span>
+                        <strong>{s.name}.</strong> {s.body}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="split-col__end">{t.lesson.end}</p>
+              </div>
+              <div className="frame frame--lit frame--fill phones span-6 start-7" role="img" aria-label={t.lesson.alt}>
+                <Phone name="lesson" className="phones__a" />
+                <Phone name="listen" className="phones__b" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* COURSES: the dark band, with the dealt moment line-carries-colour. */}
+        <section className="section ground-inverse" id="courses" aria-labelledby="courses-h" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
+          <div className="wrap">
+            <div className="grid fill">
+              <div className="span-5 split-col">
+                <h2 id="courses-h">{t.courses.title}</h2>
+                <p className="t-lead desk-lead">{t.courses.lead}</p>
+                <ul className="rows course-rows">
+                  {t.courses.items.map((c) => (
+                    <li key={c.name} className={c.available ? undefined : "is-soon"}>
+                      <span className="course-rows__name">{c.name}</span>
+                      <span className="course-rows__status">{c.status}</span>
+                      <span className="course-rows__level">{c.level}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="split-col__end">{t.courses.ui}</p>
+              </div>
+              <div className="frame frame--photo frame--fill span-6 start-7">
+                <Scene name="languages" alt={t.courses.alt} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* PLUS: the page's split. What both plans include said once, then only what Plus adds (kit .checks) and one
+            plain line on the free plan; no prices (the app shows them in the buyer's currency). Beside it the app's
+            speaking screen in the lit frame: Plus is for talking more. */}
+        <section className="section" id="plus" aria-labelledby="plus-h" style={{ ["--hm" as string]: 2 }}>
+          <div className="wrap">
+            <div className="grid fill">
+              <div className="span-5 split-col">
+                <h2 id="plus-h">
+                  {t.plus.title} <span className="muted">{t.plus.titleMore}</span>
+                </h2>
+                <p>{t.plus.includes}</p>
+                <div className="stack-3">
+                  <h3 className="plan-name">
+                    {t.plus.plan.name} <span className="plan-name__who">{t.plus.plan.who}</span>
+                  </h3>
+                  <ul className="checks">
+                    {t.plus.plan.lines.map((l) => (
                       <li key={l}>{l}</li>
                     ))}
                   </ul>
                 </div>
-              ))}
+                <p className="split-col__end">{t.plus.free}</p>
+              </div>
+              <div className="frame frame--lit frame--fill phones span-6 start-7" role="img" aria-label={t.plus.alt}>
+                <Phone name="talk" />
+              </div>
             </div>
-            <p className="note">{t.plus.note}</p>
           </div>
         </section>
 
-        <section className="get" id="download" aria-labelledby="get-h">
-          <div className="wrap get__grid">
-            <img className="get__hungi" src="/images/scenes/hungi-hello.webp" alt="" width={300} height={300} loading="lazy" />
-            <div>
-              <h2 id="get-h">{t.download.title}</h2>
-              <p className="lead">{t.download.body}</p>
-              <StoreButtons locale={locale} />
+        {/* CALL: split-text-left with the drawn scene of a call. */}
+        <section className="section" id="call" aria-labelledby="call-h">
+          <div className="wrap">
+            <div className="grid fill">
+              <div className="span-5 split-col">
+                <h2 id="call-h">{t.call.title}</h2>
+                <p className="t-lead">{t.call.body}</p>
+                <ul className="checks">
+                  {t.call.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+                <p className="split-col__end desk-link">
+                  <a className="link" href="#plus">
+                    {t.call.link}
+                  </a>
+                </p>
+              </div>
+              <div className="frame frame--photo frame--fill span-6 start-7">
+                <Scene name="call" alt={t.call.alt} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ: the page's split (sections-library faq): the heading and a link to support on the left, every
+            answer open on the right. */}
+        <section className="section" id="faq" aria-labelledby="faq-h" style={{ ["--hm" as string]: 2 }}>
+          <div className="wrap">
+            <div className="grid grid--top">
+              <div className="span-5 split-col">
+                <h2 id="faq-h">
+                  {t.faq.title} <span className="muted">{t.faq.titleMore}</span>
+                </h2>
+                <p>
+                  <a className="link" href={legalLinks(lang).support}>
+                    {t.footer.support}
+                  </a>
+                </p>
+              </div>
+              <div className="faq span-6 start-7">
+                {t.faq.items.map((f, i) => (
+                  <div key={f.q} className="faq__item">
+                    <h3>{f.q}</h3>
+                    <p>
+                      {f.a}
+                      {i === t.faq.items.length - 1 ? (
+                        <>
+                          {" "}
+                          <a className="link" href={legalLinks(lang).deleteAccount}>
+                            {t.faq.deleteLink}
+                          </a>
+                        </>
+                      ) : null}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* REVIEW: two open cards, each a picture panel under its words. */}
+        <section className="section" id="review" aria-labelledby="review-h" style={{ ["--hm" as string]: 2 }}>
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="review-h">
+                {t.review.title} <span className="muted">{t.review.titleMore}</span>
+              </h2>
+            </div>
+            <div className="grid fill review-grid">
+              {t.review.cards.map((c, i) => (
+                <article key={c.title} className="card card--open span-6">
+                  <h3>{c.title}</h3>
+                  <p>{c.body}</p>
+                  <div className="panel">
+                    <Scene name={i === 0 ? "lookup" : "play"} alt={c.alt} />
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
       </main>
-      <Footer locale={locale} />
+      <Footer locale={lang} />
     </>
   );
 }

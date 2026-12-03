@@ -2,24 +2,15 @@
  * The words of the site, one file per language (vi.ts, en.ts, ja.ts, zh.ts), all of this type, so a missing or
  * extra key fails `npm run typecheck`. en.ts is the source the other languages are translated from.
  *
- * Inline marks allowed in strings that say so: **bold** only. Everything else is plain text.
+ * Plain text everywhere. No exclamation marks. Never call the product "AI" in running text (the name "Hungi AI" is fine).
+ * The page is a stack of screens (taste-skill layout): keep each string about as long as the English one.
  */
 
 export type Locale = "vi" | "en" | "ja" | "zh";
 
-/** A part of the product page: words on one side, a drawn scene on the other. */
-export type Feature = {
-  title: string;
-  body: string;
-  /** Short lines under the body. **bold** allowed. */
-  points: string[];
-  /** What the picture shows, for people who cannot see it. */
-  alt: string;
-};
-
 export type LearnLanguage = {
   name: string;
-  /** What the course covers, e.g. "From zero to C2". */
+  /** What the course covers, one line. */
   level: string;
   /** "On the App Store" or "In preparation". */
   status: string;
@@ -35,9 +26,9 @@ export type Dict = {
   legalLang: "vi" | "en";
 
   meta: {
-    /** <title> of the home page. */
+    /** <title> of the home page: "Hungi: what it is for whom". */
     title: string;
-    /** Meta description of the home page, max 155 characters. */
+    /** Meta description of the home page, one sentence, max 155 characters, not the title's words. */
     description: string;
     blogTitle: string;
     blogDescription: string;
@@ -45,69 +36,107 @@ export type Dict = {
 
   nav: {
     skip: string;
-    home: string;
+    /** One-word nouns in the bar, in this order: the lesson, the courses, Plus, the questions, the blog. */
+    lesson: string;
+    courses: string;
+    plus: string;
+    faq: string;
     blog: string;
+    /** The main action, word for word the same everywhere it appears (nav, hero, close): "Download Hungi". */
     download: string;
     /** Label of the language menu, e.g. "Language". */
     language: string;
-  };
-
-  store: {
-    /** Small line above the store name, e.g. "Download on the". */
-    appStoreSmall: string;
-    appStore: string;
-    playSmall: string;
-    play: string;
-    /** Shown on the Google Play button while it is not public. */
-    playSoon: string;
+    /** Name of the menu button on a phone, e.g. "Menu". */
+    menu: string;
   };
 
   hero: {
+    /** Names what it is and for whom. At most 48 characters in Latin scripts, 18 in Japanese or Chinese. */
     title: string;
-    method: string;
+    /** One or two sentences with one hard fact. */
     lead: string;
+    /** The second button: goes to the lesson section. */
+    secondary: string;
+    /** One quiet line under the buttons. */
+    proof: string;
+    /** What the phone picture shows, for people who cannot see it. */
     alt: string;
+    /** The small result card over the phone (the app's own words). */
+    card: {
+      /** The step's name in the app, e.g. "Say". */
+      step: string;
+      /** The app's line for what it heard; keep {heard} exactly. */
+      heard: string;
+      /** The app's screen-reader line for the score ring; keep {pct} exactly. */
+      score: string;
+      /** Label beside the word to fix, e.g. "Fix". */
+      fix: string;
+    };
   };
 
-  languages: {
+  lesson: {
     title: string;
-    body: string;
+    /** The grey run-on after the title, its own sentence. */
+    titleMore: string;
+    /** What the three phone screens show. */
+    alt: string;
+    /** Exactly four, always in this order: say, hear, read, write. */
+    steps: { name: string; body: string }[];
+    end: string;
+  };
+
+  courses: {
+    title: string;
+    lead: string;
     items: LearnLanguage[];
+    /** The levels of the English path, from first to last. */
     /** The app's own interface languages, one sentence. */
     ui: string;
     alt: string;
   };
 
-  skills: {
-    title: string;
-    body: string;
-    alt: string;
-    /** Exactly four, always in this order: say, hear, read, write. */
-    items: { name: string; body: string }[];
-    end: string;
-  };
-
-  japanese: Feature;
-  call: Feature;
-  lookup: Feature;
-  play: Feature;
-
-  path: Feature & {
-    stages: string[];
-    packsTitle: string;
-    packs: string[];
-  };
-
   plus: {
     title: string;
-    body: string;
-    plans: { name: string; lines: string[] }[];
-    note: string;
+    titleMore: string;
+    /** What both plans include, said once. */
+    includes: string;
+    /** The paid plan: its name, who it is for, and only what it adds. */
+    plan: { name: string; who: string; lines: string[] };
+    /** One plain line on the free plan's limits. */
+    free: string;
+    /** The Talk screen beside it. */
+    alt: string;
   };
 
-  download: {
+  call: {
     title: string;
     body: string;
+    /** Up to three short facts as plain lines. */
+    points: string[];
+    /** One link to the Plus section. */
+    link: string;
+    alt: string;
+  };
+
+  review: {
+    title: string;
+    titleMore: string;
+    /** Exactly two cards: look a word up, review as a game. */
+    cards: { title: string; body: string; alt: string }[];
+  };
+
+  faq: {
+    title: string;
+    titleMore: string;
+    /** Questions in the learner's words (max 60 characters), answers under 50 words starting with the answer. */
+    items: { q: string; a: string }[];
+    /** Link text to the account deletion page, shown under the last answer. */
+    deleteLink: string;
+  };
+
+  close: {
+    title: string;
+    line: string;
   };
 
   blog: {
@@ -124,6 +153,8 @@ export type Dict = {
 
   footer: {
     tagline: string;
+    /** Column heads. */
+    product: string;
     legal: string;
     terms: string;
     privacy: string;

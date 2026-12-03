@@ -1,4 +1,3 @@
-import { SkillBand } from "@/components/Chrome";
 import { DEFAULT_LOCALE, dict, LOCALES, path } from "@/lib/i18n";
 
 /**
@@ -9,15 +8,14 @@ const pick = `(function(){var m={vi:"vi",en:"en",ja:"ja",zh:"zh"},l=(navigator.l
 
 export default function Chooser() {
   return (
-    <main className="chooser">
-      <SkillBand />
+    <main className="chooser" id="top">
       <div className="chooser__box">
         <img src="/images/scenes/hungi-hello.webp" alt="" width={160} height={160} />
         <h1>Hungi AI</h1>
         <ul>
           {LOCALES.map((l) => (
             <li key={l}>
-              <a href={path(l)} hrefLang={dict(l).htmlLang} lang={dict(l).htmlLang}>
+              <a className="link" href={path(l)} hrefLang={dict(l).htmlLang} lang={dict(l).htmlLang}>
                 {dict(l).languageName}
               </a>
             </li>

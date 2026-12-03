@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { beVietnam } from "@/app/fonts";
-import "@/app/globals.css";
-import { SkillBand } from "@/components/Chrome";
+import { KIT_HTML, KitHead, KitScripts } from "@/components/Kit";
 import { dict, LOCALES, path } from "@/lib/i18n";
 
 /** 404.html for any URL that matches no page. The language is unknown here, so it speaks all four. */
@@ -9,10 +7,12 @@ export const metadata: Metadata = { title: "404 · Hungi", robots: { index: fals
 
 export default function GlobalNotFound() {
   return (
-    <html lang="vi" className={beVietnam.variable}>
+    <html lang="vi" {...KIT_HTML} suppressHydrationWarning>
+      <head>
+        <KitHead moments={false} />
+      </head>
       <body>
-        <main className="chooser">
-          <SkillBand />
+        <main className="chooser" id="top">
           <div className="chooser__box">
             <img src="/images/hungi-chomp.png" alt="" width={160} height={160} />
             <h1>404</h1>
@@ -21,13 +21,17 @@ export default function GlobalNotFound() {
                 const t = dict(l);
                 return (
                   <li key={l} lang={t.htmlLang}>
-                    <strong>{t.notFound.title}</strong> {t.notFound.body} <a href={path(l)}>{t.notFound.home}</a>
+                    <strong>{t.notFound.title}</strong> {t.notFound.body}{" "}
+                    <a className="link" href={path(l)}>
+                      {t.notFound.home}
+                    </a>
                   </li>
                 );
               })}
             </ul>
           </div>
         </main>
+        <KitScripts />
       </body>
     </html>
   );

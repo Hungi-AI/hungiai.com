@@ -43,23 +43,23 @@ export default async function BlogPost({ params }: { params: Promise<{ lang: str
   return (
     <>
       <Header locale={locale} rest={rest} available={languagesOf(slug)} />
-      <main id="main" className="article">
-        <article className="wrap wrap--text">
-          <p className="article__back">
-            <a href={path(locale, "/blog/")}>{t.blog.back}</a>
+      <main id="top" className="page">
+        <article className="wrap post stack-5">
+          <p>
+            <a className="link" href={path(locale, "/blog/")}>{t.blog.back}</a>
           </p>
           <h1>{p.title}</h1>
-          <p className="article__meta">
+          <p className="post__meta">
             {t.blog.published} <time dateTime={p.date}>{formatDate(p.date, t.htmlLang)}</time>
           </p>
           {p.cover ? (
-            <figure className="article__cover">
-              <img src={p.cover} alt={p.coverAlt ?? ""} width={1536} height={1024} decoding="async" />
+            <figure className="post__figure">
+              <img className="post__cover" src={p.cover} alt={p.coverAlt ?? ""} width={1536} height={1024} decoding="async" />
             </figure>
           ) : null}
-          <div className="prose" dangerouslySetInnerHTML={{ __html: p.html }} />
+          <div className="post__body" dangerouslySetInnerHTML={{ __html: p.html }} />
           {others.length > 0 ? (
-            <p className="article__also">
+            <p className="post__meta">
               {t.blog.alsoIn}{" "}
               {others.map((l, i) => (
                 <span key={l}>
@@ -73,7 +73,7 @@ export default async function BlogPost({ params }: { params: Promise<{ lang: str
           ) : null}
         </article>
       </main>
-      <Footer locale={locale} />
+      <Footer locale={locale} rest={rest} available={languagesOf(slug)} />
     </>
   );
 }

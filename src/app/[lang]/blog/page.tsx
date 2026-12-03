@@ -26,24 +26,24 @@ export default async function BlogIndex({ params }: { params: Promise<{ lang: st
   return (
     <>
       <Header locale={locale} rest="/blog/" />
-      <main id="main" className="blog">
-        <div className="wrap blog__head">
+      <main id="top" className="page">
+        <div className="wrap stack-4">
           <h1>{t.blog.title}</h1>
-          <p className="lead">{t.blog.lead}</p>
+          <p className="t-lead measure">{t.blog.lead}</p>
         </div>
         <div className="wrap">
           {list.length === 0 ? (
-            <p className="note">{t.blog.empty}</p>
+            <p className="muted">{t.blog.empty}</p>
           ) : (
-            <ul className="posts">
+            <ul className="post-list measure">
               {list.map((p) => (
-                <li key={p.slug} className="post-card">
+                <li key={p.slug}>
                   <a href={path(locale, `/blog/${p.slug}/`)}>
                     {p.cover ? <img src={p.cover} alt="" width={1536} height={1024} loading="lazy" decoding="async" /> : null}
-                    <span className="post-card__body">
-                      <time dateTime={p.date}>{formatDate(p.date, t.htmlLang)}</time>
-                      <span className="post-card__title">{p.title}</span>
-                      <span className="post-card__desc">{p.description}</span>
+                    <span className="stack-2">
+                      <time className="post__meta" dateTime={p.date}>{formatDate(p.date, t.htmlLang)}</time>
+                      <h2>{p.title}</h2>
+                      <span>{p.description}</span>
                     </span>
                   </a>
                 </li>
@@ -52,7 +52,7 @@ export default async function BlogIndex({ params }: { params: Promise<{ lang: st
           )}
         </div>
       </main>
-      <Footer locale={locale} />
+      <Footer locale={locale} rest="/blog/" />
     </>
   );
 }
