@@ -7,7 +7,7 @@ const OUT = "out";
 const LOCALES = ["vi", "en", "ja", "zh"];
 const problems = [];
 
-const must = ["index.html", "404.html", "sitemap.xml", "robots.txt", "CNAME", ...LOCALES.flatMap((l) => [`${l}/index.html`, `${l}/blog/index.html`])];
+const must = ["index.html", "404.html", "sitemap.xml", "robots.txt", "CNAME", "app-ads.txt", ...LOCALES.flatMap((l) => [`${l}/index.html`, `${l}/blog/index.html`, ...["terms", "privacy", "delete-account", "support"].map((d) => `${l}/${d}/index.html`)])];
 for (const f of must) if (!existsSync(join(OUT, f))) problems.push(`missing ${f}`);
 
 function walk(dir) {
