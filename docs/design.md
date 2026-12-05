@@ -20,8 +20,8 @@ learners, should understand in one screen what Hungi is and download it. Later t
 ## Non-goals (v1)
 
 - No CMS, comments, newsletter, accounts, or search.
-- The legal pages (terms, privacy, account deletion) do not move. They stay on xdev.asia, where the app and the
-  store listings link today (`server/src/legal.ts`).
+- ~~The legal pages stay on xdev.asia.~~ Changed 2026-12-05: terms, privacy, account deletion and support now live
+  here too (`/<lang>/terms/` and so on); the text is the Hungi part of the xdev.asia pages (`content/legal/`).
 - The page `xdev.asia/app/hungi-ai/` stays as it is. Redirecting it here is a later, separate change in
   `xdev-asia/site`.
 
@@ -70,8 +70,8 @@ learners, should understand in one screen what Hungi is and download it. Later t
   reused. (Proposed)
 - Copy starts from the xdev.asia Hungi page (en, vi) and the App Store description (vi). Japanese and Chinese
   text is translated from those. The site marks it for review by a native speaker before launch. (Proposed)
-- Footer links to the legal pages on xdev.asia: vi and en have their own pages; ja and zh link to the English ones.
-  (Proposed)
+- Footer links to the legal pages on this site. vi and en have their own text; ja and zh show the English text
+  under a one-line note (support has short ja and zh text). (Proposed)
 - Repo name `Hungi-AI/website`, MIT for code. Images and brand assets are all rights reserved. (Proposed)
 - Deploys: every push to `main` deploys to production; every PR gets a preview URL (Cloudflare Pages Git
   integration). (Proposed)

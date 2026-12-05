@@ -37,16 +37,12 @@ export function alternates(rest: string, locales: readonly Locale[] = LOCALES) {
 /** The App Store page of "Hungi AI: Trợ lý học ngôn ngữ" (id 6838819091); the store picks the visitor's country. */
 export const APP_STORE_URL = "https://apps.apple.com/app/id6838819091";
 
-/**
- * Terms, privacy and account deletion live on xdev.asia (repo xdev-asia/site), in English at the root and in
- * Vietnamese under /vi/. The app and the store listings link there too. #sayitok is the Hungi section.
- */
+/** The pages of the site itself: terms, privacy, support and account deletion, in every language (src/lib/legal.ts). */
 export function legalLinks(locale: Locale) {
-  const base = dict(locale).legalLang === "vi" ? "https://xdev.asia/vi" : "https://xdev.asia";
   return {
-    terms: `${base}/terms/#sayitok`,
-    privacy: `${base}/privacy/#sayitok`,
-    support: `${base}/support/`,
-    deleteAccount: `${base}/delete-account/`,
+    terms: path(locale, "/terms/"),
+    privacy: path(locale, "/privacy/"),
+    support: path(locale, "/support/"),
+    deleteAccount: path(locale, "/delete-account/"),
   };
 }

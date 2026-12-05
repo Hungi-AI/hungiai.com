@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { allPostParams, languagesOf, posts } from "@/lib/blog";
+import { DOCS } from "@/lib/legal";
 import { alternates, LOCALES, path, SITE_URL } from "@/lib/i18n";
 
 export const dynamic = "force-static";
@@ -22,6 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
       alternates: { languages: withAlternates(alternates("/blog/")) },
     });
+  }
+  for (const doc of DOCS) {
+    const rest = `/${doc}/`;
+    for (const l of LOCALES) {
+      pages.push({ url: abs(path(l, rest)), changeFrequency: "yearly", priority: 0.3, alternates: { languages: withAlternates(alternates(rest)) } });
+    }
   }
   for (const { lang, slug } of allPostParams()) {
     const rest = `/blog/${slug}/`;
