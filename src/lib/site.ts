@@ -13,4 +13,4 @@ export const CONTACT_EMAIL = "duy@hungiai.com";
  * The founder shown in the About section. An empty name renders a visible placeholder and fails the output check
  * (scripts/check-out.mjs), so the site cannot be deployed without it.
  */
-export const FOUNDER: { name: string; linkedin: string; photo?: string } = { name: "Duy Tran", linkedin: "" };
+export const FOUNDER: { name: string; linkedin: string; photo?: string } = { name: "Duy Tran", linkedin: "https://www.linkedin.com/in/duydev" };
