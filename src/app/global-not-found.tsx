@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { KIT_HTML, KitHead, KitScripts } from "@/components/Kit";
+import { SiteHead } from "@/components/Site";
 import { dict, LOCALES, path } from "@/lib/i18n";
 
-/** 404.html for any URL that matches no page. The language is unknown here, so it speaks all four. */
-export const metadata: Metadata = { title: "404 · Hungi", robots: { index: false } };
+/** 404.html for any URL that matches no page. The language is unknown here, so it speaks all seven. */
+export const metadata: Metadata = { title: "404 | Hungi AI", robots: { index: false } };
 
 export default function GlobalNotFound() {
   return (
-    <html lang="vi" {...KIT_HTML} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <KitHead moments={false} />
+        <SiteHead />
       </head>
       <body>
         <main className="chooser" id="top">
@@ -22,7 +22,7 @@ export default function GlobalNotFound() {
                 return (
                   <li key={l} lang={t.htmlLang}>
                     <strong>{t.notFound.title}</strong> {t.notFound.body}{" "}
-                    <a className="link" href={path(l)}>
+                    <a href={path(l)}>
                       {t.notFound.home}
                     </a>
                   </li>
@@ -31,7 +31,6 @@ export default function GlobalNotFound() {
             </ul>
           </div>
         </main>
-        <KitScripts />
       </body>
     </html>
   );

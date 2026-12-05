@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Footer, Header } from "@/components/Chrome";
+import { Footer, Header } from "@/components/Site";
 import type { Locale } from "@/i18n/types";
 import { posts } from "@/lib/blog";
-import { alternates, dict, isLocale, path } from "@/lib/i18n";
+import { alternates, DEFAULT_LOCALE, dict, isLocale, path } from "@/lib/i18n";
 import { formatDate } from "@/lib/date";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -27,29 +27,31 @@ export default async function BlogIndex({ params }: { params: Promise<{ lang: st
     <>
       <Header locale={locale} rest="/blog/" />
       <main id="top" className="page">
-        <div className="wrap stack-4">
+        <div className="wrap page__head">
           <h1>{t.blog.title}</h1>
-          <p className="t-lead measure">{t.blog.lead}</p>
+          <p className="lead">{t.blog.lead}</p>
         </div>
         <div className="wrap">
           {list.length === 0 ? (
-            <p className="muted">{t.blog.empty}</p>
-          ) : (
-            <ul className="post-list measure">
-              {list.map((p) => (
-                <li key={p.slug}>
-                  <a href={path(locale, `/blog/${p.slug}/`)}>
-                    {p.cover ? <img src={p.cover} alt="" width={1536} height={1024} loading="lazy" decoding="async" /> : null}
-                    <span className="stack-2">
-                      <time className="post__meta" dateTime={p.date}>{formatDate(p.date, t.htmlLang)}</time>
-                      <h2>{p.title}</h2>
-                      <span>{p.description}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
+            <div className="page__head">
+              <p className="quiet">{t.blog.empty}</p>
+              <h2>{t.blog.otherLanguages}</h2>
+            </div>
+          ) : null}
+          <ul className="post-list measure">
+            {(list.length ? list : posts(DEFAULT_LOCALE)).map((p) => (
+              <li key={p.slug} lang={list.length ? undefined : dict(DEFAULT_LOCALE).htmlLang}>
+                <a href={path(list.length ? locale : DEFAULT_LOCALE, `/blog/${p.slug}/`)}>
+                  {p.cover ? <img src={p.cover} alt="" width={1536} height={1024} loading="lazy" decoding="async" /> : null}
+                  <span>
+                    <time className="post__meta" dateTime={p.date}>{formatDate(p.date, list.length ? t.htmlLang : dict(DEFAULT_LOCALE).htmlLang)}</time>
+                    <h2>{p.title}</h2>
+                    <p>{p.description}</p>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </main>
       <Footer locale={locale} rest="/blog/" />

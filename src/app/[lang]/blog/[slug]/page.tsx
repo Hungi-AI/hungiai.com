@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Footer, Header } from "@/components/Chrome";
+import { Footer, Header } from "@/components/Site";
 import type { Locale } from "@/i18n/types";
 import { allPostParams, languagesOf, post } from "@/lib/blog";
 import { formatDate } from "@/lib/date";
@@ -44,9 +44,9 @@ export default async function BlogPost({ params }: { params: Promise<{ lang: str
     <>
       <Header locale={locale} rest={rest} available={languagesOf(slug)} />
       <main id="top" className="page">
-        <article className="wrap post stack-5">
+        <article className="wrap"><div className="post">
           <p>
-            <a className="link" href={path(locale, "/blog/")}>{t.blog.back}</a>
+            <a href={path(locale, "/blog/")}>{t.blog.back}</a>
           </p>
           <h1>{p.title}</h1>
           <p className="post__meta">
@@ -71,7 +71,7 @@ export default async function BlogPost({ params }: { params: Promise<{ lang: str
               ))}
             </p>
           ) : null}
-        </article>
+        </div></article>
       </main>
       <Footer locale={locale} rest={rest} available={languagesOf(slug)} />
     </>
