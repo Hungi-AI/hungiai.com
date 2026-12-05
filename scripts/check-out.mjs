@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const OUT = "out";
-const LOCALES = ["vi", "en", "ja", "zh"];
+const LOCALES = ["en", "vi", "ko", "th", "id", "ja", "zh"];
 const problems = [];
 
 const must = ["index.html", "404.html", "sitemap.xml", "robots.txt", "CNAME", "app-ads.txt", ...LOCALES.flatMap((l) => [`${l}/index.html`, `${l}/blog/index.html`, ...["terms", "privacy", "delete-account", "support"].map((d) => `${l}/${d}/index.html`)])];
@@ -35,6 +35,8 @@ for (const file of walk(OUT).filter((f) => f.endsWith(".html"))) {
     const t = target(u.replaceAll("&amp;", "&"));
     if (t && !existsSync(t)) problems.push(`${file}: broken ${u}`);
   }
+  // A fact still missing from src/lib/site.ts (the founder) blocks a deploy; ALLOW_PLACEHOLDER=1 lets a local preview build.
+  if (html.includes("data-placeholder=") && process.env.ALLOW_PLACEHOLDER !== "1") problems.push(`${file}: placeholder left (fill src/lib/site.ts)`);
   const lang = html.match(/<html[^>]*\slang="([^"]+)"/)?.[1];
   if (!lang) problems.push(`${file}: no <html lang>`);
 }

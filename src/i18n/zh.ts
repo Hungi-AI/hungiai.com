@@ -1,146 +1,169 @@
 import type { Dict } from "./types";
 
-/** Traditional Chinese (Taiwan usage, zh-Hant), translated from en.ts. */
+/** Simplified Chinese (the app's 简体中文), translated from en.ts. Product words as in app/src/i18n/catalog/zh. */
 const zh: Dict = {
-  htmlLang: "zh-Hant",
-  languageName: "繁體中文",
-  legalLang: "en",
+  htmlLang: "zh-Hans",
+  languageName: "简体中文",
 
   meta: {
-    title: "Hungi：給越南語使用者的英語和日語課程",
-    description: "說一句話，Hungi 以 100 分為滿分評分，再標出需要修正的字詞。每堂課 5 到 10 分鐘，支援 iPhone 和 iPad。",
-    blogTitle: "Hungi 部落格",
-    blogDescription: "Hungi 團隊的學習訣竅與最新消息。",
+    title: "Hungi AI：会听你说话的 AI 语言陪练",
+    description: "说一句话，Hungi 按 100 分打分，标出要改的词，并用你的语言解释原因。学英语、日语或中文。",
+    blogTitle: "Hungi 博客",
+    blogDescription: "来自 Hungi 团队的学习技巧和消息。",
   },
 
   nav: {
-    skip: "跳到主要內容",
-    lesson: "課堂",
-    courses: "課程",
+    skip: "跳到正文",
+    ai: "工作方式",
+    courses: "课程",
     plus: "Plus",
-    faq: "常見問題",
-    blog: "部落格",
-    download: "下載 Hungi",
-    language: "語言",
-    menu: "選單",
+    about: "关于我们",
+    blog: "博客",
+    download: "下载 Hungi",
+    language: "语言",
+    menu: "菜单",
   },
 
   hero: {
-    title: "給越南語使用者的英語和日語",
-    lead: "說一句話，Hungi 以 100 分為滿分評分，再標出需要修正的字詞。每堂課 5 到 10 分鐘。",
-    secondary: "看一堂課",
-    proof: "支援 iPhone 和 iPad。Android 版正在 Google Play 上測試。",
-    alt: "Hungi 的主畫面顯示今天的課程，還有一句說出的句子得到 86 分（滿分 100），其中一個字需要修正。",
+    title: "听清你说的每个词的 AI 陪练",
+    lead: "说一句话，Hungi 按 100 分打分，标出要改的词，并用你的语言解释。英语、日语或中文，每课 5 到 10 分钟。",
+    proof: "iPhone 和 iPad 可在 App Store 免费下载。Android 版正在 Google Play 测试。",
     card: {
-      step: "說",
-      heard: "我聽到：「{heard}」",
-      score: "本句得分：{pct}/100",
-      fix: "修正",
+      step: "口语",
+      verdict: "差一点",
+      heard: "我听到的",
+      score: "这句话得了 {pct} 分（满分 100）",
+      fix: "改",
+      alt: "Hungi 的口语结果：“Nice to meet you” 得了 86 分（满分 100）。Hungi 听成了 “meat”，所以 “meet” 被标为要改。",
     },
   },
 
-  lesson: {
-    title: "一堂課，四個步驟。",
-    titleMore: "順序始終不變。",
-    alt: "App 的三個畫面：一堂課的開頭和它的四個步驟、一道聽力題，以及課程路線。",
-    steps: [
-      { name: "說", body: "聽示範句，然後說出來。Hungi 以 100 分為滿分評分，並用顏色標出需要修正的字詞。" },
-      { name: "聽", body: "以自然語速聽同樣的句子，選出它的意思。" },
-      { name: "讀", body: "一篇短文，或這堂課的一個文法重點。" },
-      { name: "寫", body: "寫出這堂課的其中一個句子。在最初的幾個級別，是直接在螢幕上手寫。" },
+  ai: {
+    title: "每一课里 AI 做什么",
+    lead: "Hungi 围绕一个能听你说话、回答你、检查你答案的模型打造。它为你做四件事：",
+    items: [
+      { name: "给口语打分", body: "你说的每句话都按 100 分打分。说对的词变绿，要改的词会标出来，并附上 Hungi 听到的内容。" },
+      { name: "和你对话", body: "和 Hungi 通话，在咖啡馆、机场、酒店或公司里角色扮演。Hungi 会回应你、温和地纠正你，并把你上次没说对的句子再拿出来练。" },
+      { name: "解释原因", body: "答错了？点“为什么？”，Hungi 会按照本课的标准答案，用你的语言解释。" },
+      { name: "测出你的水平", body: "和 Hungi 聊 10 分钟，了解你目前的水平。从 A1 到 C2 的 CEFR 模考按评分标准给写作和口语打分。" },
     ],
-    end: "結束時，Hungi 會勾選兩組：說過與聽過，讀過與寫過。",
+    device: "如果你的手机自带 AI 模型（iPhone 上的 Apple Intelligence、Android 上的 Gemini Nano），Hungi 就用它。你拍来查词的照片在手机上识别，不会保存。",
+    altSpeak: "说完一次后的 Hungi 口语界面：“Thank you” 得了 50 分（满分 100），并标出要重说的词。",
+    altTalk: "和 Hungi 对话：今天推荐的场景是机场，下面还有其他场景。",
+  },
+
+  lesson: {
+    title: "一节课，四项技能，顺序始终不变",
+    lead: "会说就能听，会读就能写。",
+    steps: [
+      { name: "口语", body: "听示范句，然后跟着说。Hungi 打分，并给要改的词标上颜色。" },
+      { name: "听力", body: "以真实语速再听同样的句子，然后选出意思。" },
+      { name: "阅读", body: "一段短文，或本课的一个语法点。" },
+      { name: "写作", body: "写出本课的一句话。初级阶段直接在屏幕上手写。" },
+    ],
+    alt: "Hungi 一节课的开头：今天的课程和它的四项技能。",
   },
 
   courses: {
-    title: "英語從零到 C2。日語為工作而學。",
-    lead: "在「學習」分頁選擇課程，隨時都能切換。不確定自己的程度？分級測驗會找出你的起點。",
+    title: "三种语言，从第一个词学起",
+    lead: "不知道从哪里开始？Hungi 先帮你测水平。课程随时可以切换。",
     items: [
-      { name: "英語", level: "從基礎到 C2，提供英式與美式語音", status: "已在 App Store 上架", available: true },
-      { name: "日語", level: "假名、N5 與 N4，為在日本工作而學，附振假名", status: "已在 App Store 上架", available: true },
-      { name: "中文（華語）", level: "課程製作中", status: "準備中", available: false },
+      { name: "英语", glyph: "Aa", line: "从第一个音到 C2，有英式和美式发音。", levels: ["基础", "Pre-A1", "A1", "A2", "B1", "B2", "C1", "C2"] },
+      { name: "日语", glyph: "あ", line: "先学假名，再学 JLPT N5 和 N4，汉字上标注假名。", levels: ["基础", "假名", "N5", "N4"] },
+      { name: "中文", glyph: "中", line: "拼音和声调，然后是 HSK 1–2 职场中文，使用简体字。", levels: ["拼音和声调", "HSK 1–2"] },
     ],
-    ui: "所有解說、提示和更正都用越南語。App 也提供英語介面。",
-    alt: "Hungi 在富國島（Phú Quốc）陽光下的木造碼頭上揮手，旁邊三艘小船分別載著一個紅色郵筒、一座鳥居和一盞紅燈籠。",
   },
 
-  plus: {
-    title: "免費學習。",
-    titleMore: "Plus 讓你說更多。",
-    includes: "兩種方案都包含所有課程、字典、複習與分級測驗。",
-    plan: { name: "Hungi Plus", who: "適合想多練口說的人", lines: ["每天和 Hungi 通話更多次、向助理提問更多", "每週一次程度評估", "所有標示 Plus 的主題包", "沒有廣告", "月繳、年繳，或最多 6 人的家庭方案"] },
-    free: "免費方案每天可和 Hungi 通話、向助理提問數次，Plus 主題包可免費試上第一課；會有廣告，但絕不會在上課中或你說話時出現。",
-    alt: "Hungi 的口說練習畫面：今天建議的情境是機場，下方還有其他可以打給 Hungi 練習的情境。",
+  native: {
+    title: "Hungi 用你的语言解释一切",
+    body: "每条提示、每处纠正、每段解释都用你选的语言显示。在 App 里随时可以切换。",
   },
 
-  call: {
-    title: "打電話給 Hungi，練習真實情境。",
-    body: "選一個情境，例如咖啡館、機場、飯店或辦公室，然後打給 Hungi。你說話，Hungi 回應，溫和地糾正句子，並用越南語解釋。",
-    points: ["Hungi 會記住你說錯的句子，在下一次通話時再把話題帶回那一句。", "當你把那句話說對了，Hungi 就不再提起。", "上課途中也可以問文法或用字的問題。"],
-    link: "看看 Plus 多了什麼",
-    alt: "晚上在家：一位約六十歲的男士坐在沙發上對著手機說話，Hungi 在他身旁聆聽；他們上方是機場報到櫃檯，也就是他們正在練習的情境。",
-  },
-
-  review: {
-    title: "查單字，再用遊戲的方式複習。",
-    titleMore: "每個單字都會在你快要忘記之前回來。",
-    cards: [
-      {
-        title: "查一個字，或拍下文字",
-        body: "在字典裡輸入單字，或拍下菜單、招牌。照片在手機上讀取，不會被保存。",
-        alt: "富國島（Phú Quốc）的一個小吃攤：一位女士用手機拍下菜單看板，Hungi 拿著放大鏡研究看板。",
-      },
-      {
-        title: "把今天該複習的字餵給 Hungi",
-        body: "一輪幾分鐘，最多八個字，不計時。配對正確，Hungi 就會吃掉那個字；答錯的字會在最後再出現一次。",
-        alt: "Hungi 開心地大口吃著一個裝滿單字方塊的藍色碗，旁邊擺著三組配對好的方塊。",
-      },
+  more: {
+    title: "App 里还有",
+    items: [
+      { name: "离线词典", body: "下载词典后，没有网络也能查词。" },
+      { name: "拍照查词", body: "对准菜单或招牌拍一张。照片在手机上识别，不会保存。" },
+      { name: "44 个发音视频", body: "每个英语音都有一段短视频，教你口型。" },
+      { name: "像游戏一样复习", body: "把今天要复习的词喂给 Hungi。每个词都会在你快忘记时回来。" },
+      { name: "好友和排行榜", body: "用邀请码加好友，一起看每周排行榜、参加每周挑战。在你自己打开之前，什么都不会分享。" },
+      { name: "主题包", body: "简短的系列课程：日常交流、旅行、外出吃饭、看医生、办公室工作和求职面试。" },
     ],
+    altDict: "Hungi 的词典：单词 “daughter”，有英式、美式发音和例句。",
+    altIpa: "Hungi 里的 /æ/ 音：一段短视频和口型说明。",
+  },
+
+  plans: {
+    title: "免费学习。Plus 让你说得更多。",
+    lead: "课程对所有人始终免费。两种方案都包含全部课程、词典和复习。",
+    free: {
+      name: "免费",
+      lines: ["每天都能用全部课程、复习和词典", "每天和 Hungi 通话几次", "每 30 天一次水平评估", "课后一段短广告，每天最多两次"],
+    },
+    plus: {
+      name: "Hungi Plus",
+      lines: ["畅聊陪练，每天最多 60 次", "每周一次水平评估", "全部 Plus 主题包", "无广告，学习不中断", "按月、按年，或最多 6 人共享的家庭版（按年）"],
+    },
+    note: "购买前，App 会用你的货币显示价格。",
+  },
+
+  about: {
+    title: "关于 Hungi AI",
+    body: "Hungi AI 由 xDev 制作。我们的吉祥物 Hungi 是一只来自富国岛、“饿着要吃词”的小狗。我们从越南学习者起步，如今 App 能用七种语言讲解每一课。",
+    facts: [
+      { label: "App Store 上架", value: "自 2026 年 11 月 29 日起" },
+      { label: "课程", value: "英语、日语、中文" },
+      { label: "App 语言", value: "7" },
+      { label: "Android", value: "正在 Google Play 测试" },
+    ],
+    founderRole: "创始人",
+    contact: "联系我们",
   },
 
   faq: {
-    title: "常見問題",
-    titleMore: "關於 App、Plus 和你的帳號。",
+    title: "常见问题",
     items: [
-      { q: "可以用哪些手機？", a: "iPhone 和 iPad，在 App Store 下載。Android 版正在 Google Play 上測試，很快就會開放給所有人。" },
-      { q: "Hungi 是免費的嗎？", a: "是的。所有課程都免費，字典和複習也是。Plus 讓你每天通話和提問更多次，每週一次程度評估，可使用所有標示 Plus 的主題包，並且沒有廣告。" },
-      { q: "Plus 多少錢？", a: "購買前，App 會以你的幣別顯示價格。可以選擇月繳、年繳，或最多 6 人的家庭方案。" },
-      { q: "如何取消 Plus？", a: "在 iPhone 或 iPad 上購買的 Plus，要在裝置的「設定」中，從你 Apple 帳號的訂閱項目管理和取消。" },
-      { q: "如何刪除帳號？", a: "在 App 內刪除，或依照帳號刪除頁面上的步驟操作。你的學習資料會一併刪除。" },
+      { q: "Hungi 能在哪些手机上用？", a: "iPhone 和 iPad，可在 App Store 下载。Android 版正在 Google Play 测试，很快就会对所有人开放。" },
+      { q: "Hungi 免费吗？", a: "免费。全部课程、词典和复习都免费。Plus 增加和 Hungi 通话的次数、每周水平评估、全部 Plus 主题包，并且没有广告。" },
+      { q: "可以学哪些语言？", a: "从第一个音到 C2 的英语、到 JLPT N4 的日语，以及从拼音到 HSK 1–2 的中文。" },
+      { q: "怎么取消 Plus？", a: "在 iPhone 或 iPad 上购买的 Plus，可在设备的“设置”里、Apple 账户的订阅中管理和取消。" },
+      { q: "怎么删除账号？", a: "在 App 里删除，或按照删除账号页面的步骤操作。你的学习数据会一起删除。" },
     ],
-    deleteLink: "帳號刪除頁面",
+    deleteLink: "删除账号页面",
   },
 
   close: {
-    title: "今天就從一句話開始。",
-    line: "App Store 免費提供，支援 iPhone 和 iPad。",
+    title: "今天就从一句话开始。",
+    line: "App Store 免费下载，支持 iPhone 和 iPad。",
   },
 
   blog: {
-    title: "部落格",
-    lead: "Hungi 團隊的學習訣竅、新課程和最新消息。",
-    empty: "這個語言還沒有文章。",
-    readMore: "閱讀",
-    back: "所有文章",
-    published: "發布於",
-    alsoIn: "其他語言版本",
+    title: "博客",
+    lead: "来自 Hungi 团队的学习技巧、新课程和消息。",
+    empty: "这个语言还没有文章。",
+    back: "全部文章",
+    published: "发布于",
+    alsoIn: "其他语言",
+    otherLanguages: "其他语言的文章",
   },
 
   footer: {
-    tagline: "給越南語使用者的語言學習助手。",
+    tagline: "会听你说话的 AI 语言陪练。",
     product: "Hungi",
-    legal: "法律資訊",
-    terms: "使用條款",
-    privacy: "隱私權政策",
-    support: "支援",
-    deleteAccount: "刪除帳號",
-    rights: "Hungi AI",
+    legal: "法律",
+    terms: "使用条款",
+    privacy: "隐私政策",
+    support: "支持",
+    deleteAccount: "删除账号",
+    rights: "xDev. Hungi AI 由 xDev 制作。",
   },
 
+  englishNote: "本页以英文显示。",
+
   notFound: {
-    title: "這個頁面不存在。",
-    body: "連結可能已經過期，或是打錯了。",
-    home: "前往 Hungi 首頁",
+    title: "这个页面不存在。",
+    body: "链接可能已过期或输入有误。",
+    home: "回到 Hungi 首页",
   },
 };
 
