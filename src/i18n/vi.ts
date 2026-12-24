@@ -16,7 +16,7 @@ const vi: Dict = {
     skip: "Tới nội dung",
     ai: "Cách hoạt động",
     courses: "Khoá học",
-    plus: "Plus",
+    pricing: "Chi phí",
     about: "Về chúng tôi",
     blog: "Blog",
     download: "Tải Hungi",
@@ -40,20 +40,20 @@ const vi: Dict = {
 
   ai: {
     title: "AI làm gì trong mỗi bài học",
-    lead: "Hungi được xây quanh một mô hình biết nghe bạn nói, trả lời bạn và kiểm tra bài của bạn. Bốn việc nó làm cho bạn:",
+    lead: "Hungi nghe bạn nói, trả lời bạn và kiểm tra bài của bạn. Bốn việc Hungi làm cho bạn:",
     items: [
-      { name: "Chấm cách bạn nói", body: "Mỗi câu bạn nói được chấm trên thang 100. Chữ nói đúng chuyển xanh, chữ cần sửa được đánh dấu kèm điều Hungi nghe được." },
-      { name: "Nói chuyện với bạn", body: "Gọi Hungi và đóng vai ở quán cà phê, sân bay, khách sạn hay chỗ làm. Hungi đáp lại, sửa nhẹ nhàng và đưa lại những câu lần trước bạn nói chưa đúng." },
+      { name: "Chấm cách bạn nói", body: "Mỗi câu bạn nói theo trong bài được chấm trên thang 100. Chữ nói đúng chuyển xanh, chữ cần sửa được đánh dấu kèm điều Hungi nghe được." },
+      { name: "Nói chuyện với bạn", body: "Gọi Hungi và đóng vai ở quán cà phê, sân bay, khách sạn hay chỗ làm. Hungi đáp lại và sửa nhẹ nhàng." },
       { name: "Giải thích vì sao", body: "Trả lời chưa đúng? Bấm Vì sao? và Hungi giải thích bằng tiếng của bạn, dựa đúng vào đáp án của bài." },
-      { name: "Tìm đúng trình độ", body: "Nói chuyện với Hungi 10 phút để biết trình độ hiện tại. Bài thi thử theo khung CEFR từ A1 đến C2 chấm phần viết và nói theo tiêu chí." },
+      { name: "Tìm đúng trình độ", body: "Trò chuyện ngắn với Hungi để ước lượng trình độ tiếng Anh. Bài thi thử tiếng Anh theo khung CEFR có từ A1 đến C2." },
     ],
-    device: "Nếu máy có sẵn mô hình AI riêng (Apple Intelligence trên iPhone, Gemini Nano trên Android), Hungi dùng luôn mô hình đó. Ảnh bạn chụp để tra từ được đọc ngay trên máy và không được lưu lại.",
+    device: "Trên máy có mô hình AI riêng (Apple Intelligence trên iPhone, Gemini Nano trên Android), mô hình đó viết câu trả lời của Hungi, đưa lại những câu bạn từng nói chưa đúng, và chấm phần viết, phần nói của bài thi thử. Máy khác dùng câu trả lời soạn sẵn và không chấm hai phần đó. Ảnh bạn chụp để tra từ được đọc ngay trên máy và không được lưu lại.",
     altSpeak: "Màn hình Nói của Hungi sau một lần thử: câu “Thank you” được 50 trên 100, còn thiếu một chữ cần nói lại.",
     altTalk: "Nói với Hungi: tình huống gợi ý hôm nay là sân bay, bên dưới là các tình huống khác.",
   },
 
   lesson: {
-    title: "Một bài học, bốn kỹ năng, luôn theo một thứ tự",
+    title: "Nói, nghe, đọc, viết, theo đúng thứ tự đó",
     lead: "Nói được thì nghe được. Đọc được thì viết được.",
     steps: [
       { name: "Nói", body: "Nghe câu mẫu rồi nói theo. Hungi chấm điểm và tô màu những chữ cần sửa." },
@@ -66,7 +66,7 @@ const vi: Dict = {
 
   courses: {
     title: "Ba ngôn ngữ, học từ chữ đầu tiên",
-    lead: "Chưa biết bắt đầu từ đâu? Hungi tìm trình độ của bạn trước. Muốn đổi khoá học lúc nào cũng được.",
+    lead: "Chưa biết bắt đầu tiếng Anh từ đâu? Có bài kiểm tra để tìm trình độ của bạn trước. Tiếng Nhật và tiếng Trung thì học từ đầu. Muốn đổi khoá học lúc nào cũng được.",
     items: [
       { name: "Tiếng Anh", glyph: "Aa", line: "Từ những âm đầu tiên đến C2, có giọng Anh và giọng Mỹ.", levels: ["Nền móng", "Pre-A1", "A1", "A2", "B1", "B2", "C1", "C2"] },
       { name: "Tiếng Nhật", glyph: "あ", line: "Bảng chữ kana trước, rồi JLPT N5 và N4, có furigana trên chữ Hán.", levels: ["Nền móng", "Bảng chữ cái", "N5", "N4"] },
@@ -75,34 +75,34 @@ const vi: Dict = {
   },
 
   native: {
-    title: "Hungi giải thích mọi thứ bằng tiếng của bạn",
-    body: "Mọi gợi ý, chỗ sửa và lời giải thích đều bằng ngôn ngữ bạn chọn. Đổi trong ứng dụng lúc nào cũng được.",
+    title: "Hungi giải thích bài học bằng tiếng của bạn",
+    body: "Gợi ý và lời giải thích hiện bằng ngôn ngữ bạn chọn. Đổi trong ứng dụng lúc nào cũng được.",
   },
 
   more: {
     title: "Trong ứng dụng còn có",
     items: [
-      { name: "Từ điển offline", body: "Tải từ điển về máy rồi tra từ không cần mạng." },
-      { name: "Tra bằng camera", body: "Chụp thực đơn hay biển hiệu. Ảnh được đọc ngay trên máy và không được lưu lại." },
+      { name: "Từ điển offline", body: "Từ điển Anh, Nhật, Trung sang tiếng Việt có sẵn trong ứng dụng, tra từ không cần mạng." },
+      { name: "Tra bằng camera", body: "Chụp thực đơn hay biển hiệu tiếng Anh rồi chạm vào từ. Ảnh được đọc ngay trên máy và không được lưu lại." },
       { name: "44 video âm", body: "Mỗi âm tiếng Anh có một video ngắn, kèm cách đặt miệng." },
       { name: "Ôn tập như chơi", body: "Cho Hungi ăn những từ cần ôn hôm nay. Mỗi từ quay lại đúng lúc bạn sắp quên." },
-      { name: "Bạn bè và bảng xếp hạng", body: "Kết bạn bằng mã, cùng xem bảng xếp hạng tuần và nhận thử thách tuần. Không có gì được chia sẻ cho tới khi bạn bật lên." },
-      { name: "Gói chủ đề", body: "Những bộ bài ngắn cho giao tiếp hằng ngày, du lịch, ăn uống, đi khám, công việc văn phòng và phỏng vấn xin việc." },
+      { name: "Không cần tài khoản", body: "Bài học, ôn tập, video âm và đề thi thử nằm sẵn trong ứng dụng. Tiến độ được lưu trên máy của bạn." },
+      { name: "Gói chủ đề", body: "Những bộ bài tiếng Anh ngắn cho giao tiếp hằng ngày, du lịch, ăn uống, đi khám, công việc văn phòng và phỏng vấn xin việc." },
     ],
     altDict: "Từ điển của Hungi: từ “daughter” với giọng Anh, giọng Mỹ và câu ví dụ.",
     altIpa: "Âm /æ/ trong Hungi: một video ngắn và cách đặt miệng.",
   },
 
   plans: {
-    title: "Học miễn phí. Plus để nói nhiều hơn.",
-    lead: "Bài học vẫn miễn phí cho mọi người. Cả hai gói đều có toàn bộ khoá học, từ điển và ôn tập.",
+    title: "Mọi thứ miễn phí. Mua một lần để bỏ quảng cáo.",
+    lead: "Bài học, gia sư và đề thi thử miễn phí cho mọi người, không giới hạn lượt mỗi ngày. Không có gói đăng ký.",
     free: {
       name: "Miễn phí",
-      lines: ["Bài học, ôn tập và từ điển mỗi ngày", "Gọi Hungi vài lần mỗi ngày", "Đánh giá trình độ mỗi 30 ngày", "Một quảng cáo ngắn sau bài học, tối đa 2 lần mỗi ngày"],
+      lines: ["Mọi khoá học, bài học, ôn tập và từ điển", "Gọi Hungi, đánh giá trình độ và thi thử, không giới hạn lượt mỗi ngày", "Mọi gói chủ đề", "Có quảng cáo, tối đa 3 lần mỗi ngày"],
     },
-    plus: {
-      name: "Hungi Plus",
-      lines: ["Gọi Hungi thoải mái, tới 60 lần mỗi ngày", "Đánh giá trình độ mỗi tuần", "Mọi gói chủ đề có nhãn Plus", "Không quảng cáo, học liền mạch", "Gói tháng, gói năm, hoặc gói Gia đình theo năm tối đa 6 người"],
+    noAds: {
+      name: "Bỏ quảng cáo vĩnh viễn",
+      lines: ["Không còn quảng cáo nào trong ứng dụng", "Trả một lần duy nhất, không tự gia hạn", "Dùng trên mọi máy có cùng tài khoản Apple hoặc Google"],
     },
     note: "Ứng dụng hiện giá theo đơn vị tiền của bạn trước khi bạn mua.",
   },
@@ -124,10 +124,10 @@ const vi: Dict = {
     title: "Hỏi đáp",
     items: [
       { q: "Hungi dùng được trên điện thoại nào?", a: "iPhone và iPad, có trên App Store. Bản Android đang thử nghiệm trên Google Play và sẽ sớm mở cho mọi người." },
-      { q: "Hungi có miễn phí không?", a: "Có. Mọi khoá học, từ điển và ôn tập đều miễn phí. Plus có thêm lượt gọi Hungi, đánh giá trình độ mỗi tuần, mọi gói chủ đề có nhãn Plus và không quảng cáo." },
+      { q: "Hungi có miễn phí không?", a: "Có. Mọi bài học, từ điển, gia sư và đề thi thử đều miễn phí, có quảng cáo và không giới hạn lượt mỗi ngày. Muốn bỏ quảng cáo vĩnh viễn thì mua một lần trong ứng dụng." },
       { q: "Mình học được những tiếng nào?", a: "Tiếng Anh từ những âm đầu tiên đến C2, tiếng Nhật tới JLPT N4, và tiếng Trung từ pinyin tới HSK 1–2." },
-      { q: "Làm sao để huỷ gói Plus?", a: "Gói Plus mua trên iPhone hay iPad được quản lý và huỷ trong Cài đặt của máy, ở phần gói đăng ký của tài khoản Apple." },
-      { q: "Làm sao để xoá tài khoản?", a: "Ngay trong ứng dụng, hoặc làm theo các bước trên trang xoá tài khoản. Dữ liệu học của bạn cũng được xoá theo." },
+      { q: "Mình có gói Hungi Plus từ bản 1.x. Làm sao để huỷ?", a: "Bản 1.x đã ngừng hoạt động, nên bạn hãy huỷ gói nếu vẫn còn. Huỷ trên store: với iPhone hay iPad, vào Cài đặt, phần gói đăng ký của tài khoản Apple; với Android, vào Google Play, mục Gói thuê bao. Cập nhật lên 2.0 không tự huỷ gói." },
+      { q: "Làm sao để xoá tài khoản hoặc dữ liệu?", a: "Hungi 2.0 không có tài khoản: bạn xoá dữ liệu học trong Cài đặt của ứng dụng. Nếu từng dùng bản 1.x, tài khoản của bạn trên máy chủ cũ đã bị xoá. Cách xoá phần còn lại có ở đây:" },
     ],
     deleteLink: "Trang xoá tài khoản",
   },

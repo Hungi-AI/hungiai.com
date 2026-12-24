@@ -16,7 +16,7 @@ const en: Dict = {
     skip: "Skip to content",
     ai: "How it works",
     courses: "Courses",
-    plus: "Plus",
+    pricing: "Pricing",
     about: "About",
     blog: "Blog",
     download: "Download Hungi",
@@ -40,20 +40,20 @@ const en: Dict = {
 
   ai: {
     title: "What the AI does in every lesson",
-    lead: "Hungi is built around a model that hears you, answers you and checks your work. Four things it does for you:",
+    lead: "Hungi hears you, answers you and checks your work. Four things it does for you:",
     items: [
-      { name: "Scores how you speak", body: "Every sentence you say gets a score out of 100. Words you said right turn green, and the one to fix is marked with what Hungi heard." },
-      { name: "Talks with you", body: "Call Hungi and role-play at a café, an airport, a hotel or work. Hungi answers, corrects you gently and brings back the sentences you missed last time." },
+      { name: "Scores how you speak", body: "Every sentence you repeat in a lesson gets a score out of 100. Words you said right turn green, and the one to fix is marked with what Hungi heard." },
+      { name: "Talks with you", body: "Call Hungi and role-play at a café, an airport, a hotel or work. Hungi answers and corrects you gently." },
       { name: "Explains why", body: "Got an answer wrong? Tap Why? and Hungi explains it in your language, checked against the lesson's answer key." },
-      { name: "Finds your level", body: "A 10-minute talk with Hungi places you on the scale. CEFR mock tests from A1 to C2 grade your writing and speaking against a rubric." },
+      { name: "Finds your level", body: "A short talk with Hungi estimates your English level. CEFR mock tests for English run from A1 to C2." },
     ],
-    device: "When your phone has its own AI model (Apple Intelligence on iPhone, Gemini Nano on Android), Hungi uses it. Photos you look up are read on the phone and never kept.",
+    device: "On phones with their own AI model (Apple Intelligence on iPhone, Gemini Nano on Android), that model writes Hungi's replies, brings back sentences you missed and grades writing and speaking in mock tests. Other phones use prepared answers and do not grade those two parts. Photos you look up are read on the phone and never kept.",
     altSpeak: "Hungi's speaking screen after a try: “Thank you” scored 50 out of 100, with the missing word to say again.",
     altTalk: "Talk with Hungi: today's suggested situation is the airport, with more situations below.",
   },
 
   lesson: {
-    title: "One lesson, four skills, always in this order",
+    title: "Speak, listen, read, write, in that order",
     lead: "Say it and you can hear it. Read it and you can write it.",
     steps: [
       { name: "Speaking", body: "Listen to the model sentence and say it. Hungi scores it and colours the words to fix." },
@@ -66,7 +66,7 @@ const en: Dict = {
 
   courses: {
     title: "Three languages, from the first word up",
-    lead: "Not sure where to start? Hungi finds your level first. You can switch courses at any time.",
+    lead: "Not sure where to start in English? A test finds your level first. Japanese and Mandarin start from the beginning. You can switch courses at any time.",
     items: [
       { name: "English", glyph: "Aa", line: "From the first sounds to C2, with British and American voices.", levels: ["Foundation", "Pre-A1", "A1", "A2", "B1", "B2", "C1", "C2"] },
       { name: "Japanese", glyph: "あ", line: "Kana first, then JLPT N5 and N4, with furigana over the kanji.", levels: ["Foundation", "Kana", "N5", "N4"] },
@@ -75,36 +75,36 @@ const en: Dict = {
   },
 
   native: {
-    title: "Hungi explains everything in your language",
-    body: "Every hint, correction and explanation comes in the language you choose. Switch it in the app at any time.",
+    title: "Hungi explains lessons in your language",
+    body: "Hints and explanations come in the language you choose. Switch it in the app at any time.",
   },
 
   more: {
     title: "Also in the app",
     items: [
-      { name: "Offline dictionary", body: "Download the dictionary and look words up without a connection." },
-      { name: "Look up with your camera", body: "Point at a menu or a sign. The photo is read on the phone and never kept." },
+      { name: "Offline dictionary", body: "English, Japanese and Chinese words with meanings in Vietnamese. It is inside the app and works without a connection." },
+      { name: "Look up with your camera", body: "Take a photo of an English menu or sign, then tap a word. The photo is read on the phone and never kept." },
       { name: "44 sound videos", body: "A short video for every English sound, with how to shape your mouth." },
       { name: "Review as a game", body: "Feed Hungi the words due today. Each word comes back just before you would forget it." },
-      { name: "Friends and leaderboards", body: "Add friends by code, then compare the weekly leaderboard and take on weekly challenges. Nothing is shared until you turn it on." },
-      { name: "Topic packs", body: "Short sets of lessons for everyday talk, travel, eating out, the doctor, office work and job interviews." },
+      { name: "No account needed", body: "Lessons, review, sound videos and mock tests are inside the app. Your progress is kept on your phone." },
+      { name: "Topic packs", body: "Short sets of English lessons for everyday talk, travel, eating out, the doctor, office work and job interviews." },
     ],
     altDict: "Hungi's dictionary: the word “daughter” with British and American pronunciation and example sentences.",
     altIpa: "The /æ/ sound in Hungi: a short video and how to shape your mouth.",
   },
 
   plans: {
-    title: "Learn for free. Plus to talk more.",
-    lead: "Lessons stay free for everyone. Both plans include every course, the dictionary and review.",
+    title: "Everything is free. Pay once to remove the ads.",
+    lead: "Lessons, the tutor and mock tests are free for everyone, with no daily limit. There is no subscription.",
     free: {
       name: "Free",
-      lines: ["Every lesson, review and the dictionary, every day", "A few calls with Hungi a day", "A level check every 30 days", "One short ad after a lesson, at most twice a day"],
+      lines: ["Every course, lesson and review", "Calls with Hungi, level checks and mock tests, with no daily limit", "Every topic pack", "Ads, at most 3 a day"],
     },
-    plus: {
-      name: "Hungi Plus",
-      lines: ["Call Hungi freely, up to 60 times a day", "A level check every week", "Every Plus topic pack", "No ads, uninterrupted learning", "Monthly, yearly, or Family yearly for up to 6 people"],
+    noAds: {
+      name: "Remove ads for good",
+      lines: ["No more ads anywhere in the app", "One single payment that never renews", "Works on every device with the same Apple or Google account"],
     },
-    note: "The app shows prices in your own currency before you buy.",
+    note: "The app shows the price in your own currency before you buy.",
   },
 
   about: {
@@ -124,10 +124,10 @@ const en: Dict = {
     title: "Questions",
     items: [
       { q: "Which phones does Hungi work on?", a: "iPhone and iPad, from the App Store. Android is in testing on Google Play and will open to everyone soon." },
-      { q: "Is Hungi free?", a: "Yes. Every course, the dictionary and review are free. Plus adds more calls with Hungi, a weekly level check, every Plus topic pack and no ads." },
+      { q: "Is Hungi free?", a: "Yes. Every lesson, the tutor and all mock tests are free, with ads and no daily limit. A one-time purchase in the app removes the ads for good." },
       { q: "Which languages can I learn?", a: "English from the first sounds to C2, Japanese up to JLPT N4, and Mandarin from pinyin to HSK 1–2." },
-      { q: "How do I cancel Plus?", a: "Plus bought on iPhone or iPad is managed and cancelled in the device's Settings, under your Apple Account's subscriptions." },
-      { q: "How do I delete my account?", a: "In the app, or by following the steps on the account deletion page. Your learning data is deleted with it." },
+      { q: "I have Hungi Plus from version 1.x. How do I cancel it?", a: "Version 1.x no longer works, so cancel the plan if you still have it. Do it in the store: on iPhone or iPad, in Settings under your Apple Account's subscriptions; on Android, in Google Play under Subscriptions. Updating to 2.0 does not cancel it." },
+      { q: "How do I delete my account or data?", a: "Hungi 2.0 has no account: delete your learning data in the app's Settings. If you used version 1.x, your account on our old server is already deleted. How to delete what is left is explained here:" },
     ],
     deleteLink: "Account deletion page",
   },

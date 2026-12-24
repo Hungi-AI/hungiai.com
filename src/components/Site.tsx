@@ -48,7 +48,7 @@ function sections(locale: Locale) {
   return [
     { href: `${home}#ai`, label: t.nav.ai },
     { href: `${home}#courses`, label: t.nav.courses },
-    { href: `${home}#plans`, label: t.nav.plus },
+    { href: `${home}#plans`, label: t.nav.pricing },
     { href: `${home}#about`, label: t.nav.about },
     { href: path(locale, "/blog/"), label: t.nav.blog },
   ];
