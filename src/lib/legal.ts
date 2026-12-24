@@ -6,8 +6,8 @@ import { alternates, path } from "@/lib/i18n";
 
 /**
  * Terms, privacy, account deletion and support for Hungi (content/legal/<doc>.<lang>.html). The text started as the
- * Hungi sections of xdev.asia; since 22/12/2026 each page has a part for Hungi 2.0 (no account, everything on the
- * phone) and one for Hungi 1.x (account, server, Hungi Plus). Keep the ids "sayitok" and "sayitok-sources": store
+ * Hungi sections of xdev.asia; each page has a part for Hungi 2.0 (no account, everything on the
+ * phone) and one for Hungi 1.x, whose server was turned off and deleted on 24/12/2026. Keep the ids "sayitok" and "sayitok-sources": store
  * listings and older apps may link to them. Only Vietnamese and English have the full text; the other languages show
  * the English text under a note in their language. Support also has ja and zh texts.
  */
@@ -16,7 +16,7 @@ export const DOCS: readonly Doc[] = ["terms", "privacy", "delete-account", "supp
 
 type Entry = { title: string; description: string; stamp?: string };
 
-const EFFECTIVE = { vi: "Có hiệu lực từ 22/12/2026", en: "Effective 22 December 2026" };
+const EFFECTIVE = { vi: "Có hiệu lực từ 24/12/2026", en: "Effective 24 December 2026" };
 
 /** Titles and descriptions per page; the `stamp` is the line under the title (the effective date). */
 const EN_STAMP = `Hungi by xDev, ${EFFECTIVE.en}`;
@@ -31,17 +31,17 @@ const TEXT: Record<Doc, Record<Locale, Entry>> = {
     zh: { title: "使用条款", description: "Hungi 的使用条款：去除广告的购买、1.x 版本的 Hungi Plus、AI 生成的内容、水平评估结果。以英文显示。", stamp: EN_STAMP },
   },
   privacy: {
-    en: { title: "Privacy Policy", description: "What Hungi keeps on your phone, what version 1.x stores on our server, how Firebase and ads work, and how to delete your data.", stamp: EN_STAMP },
-    vi: { title: "Chính sách quyền riêng tư", description: "Hungi lưu gì trên điện thoại, bản 1.x lưu gì trên máy chủ, Firebase và quảng cáo hoạt động ra sao, và cách xoá dữ liệu của bạn.", stamp: `Hungi của xDev, ${EFFECTIVE.vi}` },
-    ko: { title: "개인정보 처리방침", description: "Hungi가 휴대폰에 저장하는 정보, 1.x 버전이 서버에 저장하는 정보, Firebase와 광고 사용 방식, 데이터 삭제 방법. 영어로 표시됩니다.", stamp: EN_STAMP },
-    th: { title: "นโยบายความเป็นส่วนตัว", description: "Hungi เก็บอะไรไว้ในโทรศัพท์ เวอร์ชัน 1.x เก็บอะไรบนเซิร์ฟเวอร์ ใช้ Firebase และโฆษณาอย่างไร และวิธีลบข้อมูลของคุณ แสดงเป็นภาษาอังกฤษ", stamp: EN_STAMP },
-    id: { title: "Kebijakan Privasi", description: "Data yang disimpan Hungi di ponselmu, data versi 1.x di server kami, cara memakai Firebase dan iklan, serta cara menghapus datamu. Ditampilkan dalam bahasa Inggris.", stamp: EN_STAMP },
-    ja: { title: "プライバシーポリシー", description: "Hungi が端末に保存するデータ、1.x がサーバーに保存するデータ、Firebase と広告の扱い、データの削除方法。英語で表示されます。", stamp: EN_STAMP },
-    zh: { title: "隐私政策", description: "Hungi 在手机上保存哪些数据、1.x 版本在服务器上保存哪些数据、如何使用 Firebase 与广告，以及如何删除你的数据。以英文显示。", stamp: EN_STAMP },
+    en: { title: "Privacy Policy", description: "What Hungi keeps on your phone, what is left from version 1.x, how Firebase and ads work, and how to delete your data.", stamp: EN_STAMP },
+    vi: { title: "Chính sách quyền riêng tư", description: "Hungi lưu gì trên điện thoại, bản 1.x còn lại những gì, Firebase và quảng cáo hoạt động ra sao, và cách xoá dữ liệu của bạn.", stamp: `Hungi của xDev, ${EFFECTIVE.vi}` },
+    ko: { title: "개인정보 처리방침", description: "Hungi가 휴대폰에 저장하는 정보, 1.x 버전에서 남아 있는 정보, Firebase와 광고 사용 방식, 데이터 삭제 방법. 영어로 표시됩니다.", stamp: EN_STAMP },
+    th: { title: "นโยบายความเป็นส่วนตัว", description: "Hungi เก็บอะไรไว้ในโทรศัพท์ ข้อมูลใดยังเหลือจากเวอร์ชัน 1.x ใช้ Firebase และโฆษณาอย่างไร และวิธีลบข้อมูลของคุณ แสดงเป็นภาษาอังกฤษ", stamp: EN_STAMP },
+    id: { title: "Kebijakan Privasi", description: "Data yang disimpan Hungi di ponselmu, data yang tersisa dari versi 1.x, cara memakai Firebase dan iklan, serta cara menghapus datamu. Ditampilkan dalam bahasa Inggris.", stamp: EN_STAMP },
+    ja: { title: "プライバシーポリシー", description: "Hungi が端末に保存するデータ、1.x から残っているデータ、Firebase と広告の扱い、データの削除方法。英語で表示されます。", stamp: EN_STAMP },
+    zh: { title: "隐私政策", description: "Hungi 在手机上保存哪些数据、1.x 版本还留有哪些数据、如何使用 Firebase 与广告，以及如何删除你的数据。以英文显示。", stamp: EN_STAMP },
   },
   "delete-account": {
-    en: { title: "Delete your Hungi account", description: "How to delete your Hungi 1.x account, in the app or by email, and your learning data on the phone in version 2.0.", stamp: EN_STAMP },
-    vi: { title: "Xoá tài khoản Hungi", description: "Cách xoá tài khoản Hungi 1.x, trong ứng dụng hoặc qua email, và dữ liệu học trên điện thoại ở bản 2.0.", stamp: `Hungi của xDev, ${EFFECTIVE.vi}` },
+    en: { title: "Delete your Hungi account", description: "How to delete your learning data on the phone in version 2.0, and what is left of a Hungi 1.x account.", stamp: EN_STAMP },
+    vi: { title: "Xoá tài khoản Hungi", description: "Cách xoá dữ liệu học trên điện thoại ở bản 2.0 và phần còn lại của tài khoản Hungi 1.x.", stamp: `Hungi của xDev, ${EFFECTIVE.vi}` },
     ko: { title: "Hungi 계정 삭제", description: "Hungi 1.x 계정과 2.0 버전의 휴대폰 학습 데이터를 삭제하는 방법. 영어로 표시됩니다.", stamp: EN_STAMP },
     th: { title: "ลบบัญชี Hungi", description: "วิธีลบบัญชี Hungi 1.x และข้อมูลการเรียนในโทรศัพท์ของเวอร์ชัน 2.0 แสดงเป็นภาษาอังกฤษ", stamp: EN_STAMP },
     id: { title: "Hapus akun Hungi", description: "Cara menghapus akun Hungi 1.x dan data belajar di ponselmu pada versi 2.0. Ditampilkan dalam bahasa Inggris.", stamp: EN_STAMP },
