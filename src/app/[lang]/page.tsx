@@ -170,7 +170,7 @@ export default async function Home({ params }: Props) {
           </div>
         </section>
 
-        {/* PLANS: free and Plus side by side, no prices (the app shows them in the buyer's currency). */}
+        {/* PLANS: what is free and the one purchase, no price (the app shows it in the buyer's currency). */}
         <section className="band" id="plans" aria-labelledby="plans-h">
           <div className="wrap">
             <div className="head">
@@ -186,10 +186,10 @@ export default async function Home({ params }: Props) {
                   ))}
                 </ul>
               </div>
-              <div className="plan plan--plus">
-                <h3>{t.plans.plus.name}</h3>
+              <div className="plan plan--buy">
+                <h3>{t.plans.noAds.name}</h3>
                 <ul>
-                  {t.plans.plus.lines.map((l) => (
+                  {t.plans.noAds.lines.map((l) => (
                     <li key={l}>{l}</li>
                   ))}
                 </ul>
